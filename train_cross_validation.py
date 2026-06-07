@@ -76,12 +76,6 @@ class PhysicsConstraintLayer(tf.keras.layers.Layer):
         )
 
         self.add_loss(self.lambda_phys * physics_penalty)
-        self.add_metric(
-            physics_penalty,
-            name="physics_penalty",
-            aggregation="mean"
-        )
-
         return joints_pred, groundwater_pred
 
     def get_config(self):
